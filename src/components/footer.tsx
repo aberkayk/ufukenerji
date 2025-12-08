@@ -28,22 +28,22 @@ const Footer = () => {
         <div className="w-full flex justify-between text-white">
           {/* Contact */}
           <div className="flex flex-col gap-4 w-full md:w-1/2 lg:w-1/3 lg:max-w-56 text-sm lg:text-base">
-            <h5 className="text-lg md:text-xl lg:text-2xl">
-              {y("contact")}
-            </h5>
+            <h5 className="text-lg md:text-xl lg:text-2xl">{y("contact")}</h5>
             <p className="flex gap-4 font-light text-white/70">
               <Mail className="shrink-0" />
-              ufukenerji@guclugrup.com
+              {y("email")}
             </p>
             <p className="flex gap-4 font-light text-white/70">
-              <Phone className="shrink-0" />0 (266) 597 10 52
+              <Phone className="shrink-0" />
+              {y("phone")}
             </p>
             <p className="flex gap-4 font-light text-white/70">
-              <Printer className="shrink-0" />0 (266) 597 10 36
+              <Printer className="shrink-0" />
+              {y("fax")}
             </p>
             <p className="flex gap-4 font-light text-white/70">
               <MapPin className="shrink-0" />
-              Soğucak Mah. Soğucak Sokak NO:77 Mustafakemalpaşa/BURSA
+              {y("address")}
             </p>
           </div>
           {/* Logo and Info after lg */}

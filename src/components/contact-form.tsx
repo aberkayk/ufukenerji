@@ -4,13 +4,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from "./ui/form";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "./ui/form";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
@@ -45,24 +39,30 @@ export default function ContactForm() {
 
   const isLoading = form.formState.isSubmitting;
   const onSubmit = async (values: z.infer<typeof contactFormSchema>) => {
-    const mailText = `İsim: ${values.name}\nSoyisim: ${values.surname}\nEmail: ${values.email}\nİletişim Numarası: ${values.number}\nMesaj: ${values.message}`;
+    const mailText = t("mailText", {
+      name: values.name,
+      surname: values.surname,
+      email: values.email,
+      number: values.number,
+      message: values.message,
+    });
     const response = await sendMail({
       email: values.email,
-      subject: "İletişim Formu",
+      subject: t("mailSubject"),
       text: mailText,
     });
     if (response?.messageId) {
-      toast.success(t("messageSuccess"));
+      toast.success(y("messageSuccess"));
       form.reset(); // Formu başarıyla gönderildiğinde sıfırla
     } else {
-      toast.error(t("messageFail"));
+      toast.error(y("messageFail"));
     }
   };
 
   return (
     <Form {...form}>
       <form
-        className="items-center w-full max-w-3xl"
+        className="flex justify-center items-center w-full shadow-xl rounded-xl"
         onSubmit={form.handleSubmit(onSubmit)}
       >
         <div className="flex flex-col gap-4 md:grid rounded-lg max-w-3xl w-full mx-auto px-12 my-12">
@@ -82,9 +82,7 @@ export default function ContactForm() {
             />
           </div>
           <div className="flex flex-col gap-y-1 col-span-1">
-            <Label className="font-semibold text-base">
-              {t("surname")}
-            </Label>
+            <Label className="font-semibold text-base">{t("surname")}</Label>
             <FormField
               control={form.control}
               name="surname"
@@ -114,9 +112,7 @@ export default function ContactForm() {
             />
           </div>
           <div className="flex flex-col gap-y-1 col-span-1">
-            <Label className="font-semibold text-base">
-              {t("number")}
-            </Label>
+            <Label className="font-semibold text-base">{t("number")}</Label>
             <FormField
               control={form.control}
               name="number"
@@ -131,9 +127,7 @@ export default function ContactForm() {
             />
           </div>
           <div className="flex flex-col gap-y-1 col-span-2">
-            <Label className="font-semibold text-base">
-              {t("message")}
-            </Label>
+            <Label className="font-semibold text-base">{t("message")}</Label>
             <FormField
               control={form.control}
               name="message"

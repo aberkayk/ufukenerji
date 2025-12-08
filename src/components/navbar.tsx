@@ -37,30 +37,37 @@ const Navbar = () => {
   return (
     <div
       className={cn(
-        "sticky bg-white top-0 z-50 hidden md:flex h-[70px] min-h-[70px] px-8 shadow-sm bg-background border-black/10",
-        scrolling && "transition text-white bg-black/70"
+        "sticky top-0 z-50 hidden md:flex h-[80px] min-h-[80px] px-8 transition-all duration-300",
+        scrolling
+          ? "bg-white/80 backdrop-blur-md shadow-lg border-b border-black/5"
+          : "bg-white/95 backdrop-blur-sm shadow-sm"
       )}
     >
       <div className="h-full w-full gap-3 xl:container grid grid-cols-5 items-center">
-        <Link href="/home">
+        <Link href="/home" className="transition-transform hover:scale-105">
           <div className="relative">
             <Image src={Logo} alt={"Logo"} />
           </div>
         </Link>
-        <div className="flex gap-3 col-span-3 justify-center font-semibold">
+        <div className="flex gap-1 col-span-3 justify-center font-medium">
           {navbarItems.map((item, index) => (
             <Link
               className={cn(
-                "border-transparent px-3 py-[6px] text-base hover:text-brand-green hover:border-b-2 hover:border-brand-green",
-                pathname.includes(item.href) &&
-                  "text-brand-green border-b-2 border-spacing-4 border-brand-green",
+                "relative border-transparent px-4 py-2 text-base transition-all duration-200 rounded-lg",
+                pathname.includes(item.href)
+                  ? "text-brand-green bg-brand-green/10 font-semibold"
+                  : "text-gray-700 hover:text-brand-green hover:bg-brand-green/5",
                 scrolling &&
-                  "text-white border-white hover:border-white hover:text-white"
+                  pathname.includes(item.href) &&
+                  "text-brand-green bg-brand-green/20",
+                scrolling &&
+                  !pathname.includes(item.href) &&
+                  "text-gray-600 hover:text-brand-green"
               )}
               href={item.href}
               key={index.toString()}
             >
-              <p>{t(item.label)}</p>
+              <span className="relative z-10">{t(item.label)}</span>
             </Link>
           ))}
         </div>

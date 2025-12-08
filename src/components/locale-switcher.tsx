@@ -41,9 +41,13 @@ export default function LocaleSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button size="sm" variant="outline" className="bg-transparent">
+        <Button
+          size="sm"
+          variant="outline"
+          className="border-brand-green bg-brand-green text-white"
+        >
           <span className="uppercase text-xs">{locale}</span>
-          <span className="sr-only">Change Language</span>
+          <span className="sr-only">{t("changeLanguage")}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="space-y-1 py-2 px-2" align="end">

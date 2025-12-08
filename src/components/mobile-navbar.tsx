@@ -37,8 +37,10 @@ const MobileNavbar = () => {
   return (
     <div
       className={cn(
-        "sticky bg-white top-0 z-50 flex md:hidden h-[70px] min-h-[70px] text-sm px-8 border-black/10",
-        scrolling && "transition bg-black/70 text-white"
+        "sticky top-0 z-50 flex md:hidden h-[80px] min-h-[80px] text-sm px-8 transition-all duration-300",
+        scrolling
+          ? "bg-white/90 backdrop-blur-md shadow-lg border-b border-black/5"
+          : "bg-white/95 backdrop-blur-sm shadow-sm"
       )}
     >
       <div className="h-full w-full flex gap-3 justify-between items-center xl:container">

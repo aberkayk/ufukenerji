@@ -2,7 +2,8 @@
   "Language": {
     "turkish": "Turkish",
     "english": "English",
-    "deutsch": "Deutsch"
+    "deutsch": "Deutsch",
+    "changeLanguage": "Change Language"
   },
   "Navbar": {
     "home": "Home",
@@ -18,11 +19,18 @@
     "number": "Phone Number",
     "send": "Send",
     "sending": "Sending...",
-    "contact": "Contact"
+    "contact": "Contact",
+    "mailSubject": "Contact Form",
+    "mailText": "Name: {name}\nSurname: {surname}\nEmail: {email}\nPhone Number: {number}\nMessage: {message}"
   },
   "HomePage": {
-    "first-paragraph": "Established in 2015 by Ufuk Enerji Elektrik Üretim A.Ş in the districts of Kepsut and Susurluk in Balıkesir, the Poyrazgölü Wind Power Plant is an energy production facility that aims to contribute to Turkey's energy supply security while prioritizing environmental sustainability. With an installed capacity of 48.5 MWe and 21 wind turbines, Poyrazgölü WPP is a significant project in renewable energy and plays a key role in meeting our country’s clean energy needs.",
+    "hero-title": "UFUK ENERJİ",
+    "hero-subtitle": "ELECTRICITY GENERATION INC.",
+    "hero-image-alt": "Power plant photo",
+    "turbine-alt": "Turbine image",
+    "first-paragraph": "Established in 2015 by Ufuk Enerji Elektrik Üretim A.Ş in the districts of Kepsut and Susurluk in Balıkesir, the Poyrazgölü Wind Power Plant is an energy production facility that aims to contribute to Turkey's energy supply security while prioritizing environmental sustainability. With an installed capacity of 48.5 MWe and 21 wind turbines, Poyrazgölü WPP is a significant project in renewable energy and plays a key role in meeting our country’s clean energy needs. Through our renewable energy investments, we both contribute to our country's energy independence and prioritize minimizing environmental impacts. By placing efficiency, transparency, and sustainability at the core of our operations, we aim to add value to society and nature at every step.",
     "second-paragraph": "Equipped with a total of 17 x 2.3 MW and 4 x 2.35 MW modern turbines, the Poyrazgölü Wind Power Plant has an annual energy production capacity that can meet the energy needs of hundreds of thousands of households. By generating electricity from renewable energy sources, our plant helps reduce carbon emissions and represents an important step toward achieving our sustainable energy goals.",
+    "third-paragraph": "Our passion for renewable energy stems from our responsibility to protect natural resources. By blending the power of the wind with respect for nature, we aim to build a cleaner and more sustainable world for future generations. We continuously work to reduce our carbon footprint, support biodiversity, and develop innovative solutions to produce energy without harming local ecosystems.",
     "card1-title": "Environmentally Friendly Energy Production",
     "card1-description": "Wind energy is a zero-emission energy source. It provides environmentally friendly energy production by reducing carbon emissions and contributes to a sustainable future.",
     "card2-title": "Economic Benefits",
@@ -34,6 +42,7 @@
   },
   "AboutUsPage": {
     "about": "About Us",
+    "hero-image-alt": "About us image",
     "card1-title": "Our Vision",
     "card1-description": "To become Turkey's most reliable energy production company by leading in the field of renewable energy sources, offering sustainable and environmentally friendly energy solutions.",
     "card2-title": "Our Mission",
@@ -51,14 +60,36 @@
   },
   "Footer": {
     "rights": "© 2024 Ufuk Enerji Elektrik Üretim A.Ş. | All Rights Reserved.",
-    "contact": "Contact"
+    "contact": "Contact",
+    "email": "ufukenerji@guclugrup.com",
+    "phone": "+90 (266) 597 10 52",
+    "fax": "+90 (266) 597 10 36",
+    "address": "Soğucak Mah. Soğucak Sokak NO:77 Mustafakemalpaşa/BURSA"
   },
   "AlertMessages": {
     "messageSuccess": "Message submitted successfully.",
-    "messageFail": "Failed to send sessage.",
+    "messageFail": "Failed to send message.",
     "nameRequired": "Please enter your name.",
     "surnameRequired": "Please enter your surname.",
     "emailInvalid": "Please enter a valid email address.",
     "messageMinLength": "Message must be at least 10 characters."
+  },
+  "Carousel": {
+    "videoNotSupported": "Your browser does not support the video tag.",
+    "fifthImage": "Turbine photo 5",
+    "sixthImage": "Turbine photo 6",
+    "fourthImage": "Turbine photo 4",
+    "seventhImage": "Turbine photo 7",
+    "eighthImage": "Turbine photo 8",
+    "ninthImage": "Turbine photo 9",
+    "tenthImage": "Turbine photo 10"
+  },
+  "ContactPage": {
+    "hero-image-alt": "Contact image",
+    "address-line1": "Soğucak Mah. Soğucak Sokak NO:77",
+    "address-line2": "Mustafakemalpaşa/BURSA",
+    "phone-label": "T: +90 (266) 597 10 52",
+    "fax-label": "F: +90 (266) 597 10 36",
+    "email-label": "ufukenerji@guclugrup.com"
   }
 }

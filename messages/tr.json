@@ -2,7 +2,8 @@
   "Language": {
     "turkish": "Türkçe",
     "english": "İngilizce",
-    "deutsch": "Almanca"
+    "deutsch": "Almanca",
+    "changeLanguage": "Dili Değiştir"
   },
   "Navbar": {
     "home": "Ana Sayfa",
@@ -18,11 +19,18 @@
     "number": "İletişim Numarası",
     "send": "Gönder",
     "sending": "Gönderiyor...",
-    "contact": "İLETİŞİM"
+    "contact": "İLETİŞİM",
+    "mailSubject": "İletişim Formu",
+    "mailText": "İsim: {name}\nSoyisim: {surname}\nEmail: {email}\nİletişim Numarası: {number}\nMesaj: {message}"
   },
   "HomePage": {
-    "first-paragraph": "Ufuk Enerji Elektrik Üretim A.Ş tarafından 2015 yılında Balıkesir’in Kepsut ve Susurluk ilçelerinde kurulan Poyrazgölü Rüzgar Enerji Santrali, Türkiye’nin enerji arz güvenliğine katkıda bulunmayı hedefleyen ve çevresel sürdürülebilirliği ön planda tutan bir enerji üretim tesisidir. 48,5 MWe kurulu gücü ve 21 rüzgar türbini ile Poyrazgölü RES, yenilenebilir enerji alanında önemli bir projedir ve ülkemizin temiz enerji ihtiyacını karşılamada kilit bir rol üstlenmektedir.",
+    "hero-title": "UFUK ENERJİ",
+    "hero-subtitle": "ELEKTRİK ÜRETİM A.Ş.",
+    "hero-image-alt": "Santral fotoğrafı",
+    "turbine-alt": "Türbin görseli",
+    "first-paragraph": "Ufuk Enerji Elektrik Üretim A.Ş tarafından 2015 yılında Balıkesir’in Kepsut ve Susurluk ilçelerinde kurulan Poyrazgölü Rüzgar Enerji Santrali, Türkiye’nin enerji arz güvenliğine katkıda bulunmayı hedefleyen ve çevresel sürdürülebilirliği ön planda tutan bir enerji üretim tesisidir. 48,5 MWe kurulu gücü ve 21 rüzgar türbini ile Poyrazgölü RES, yenilenebilir enerji alanında önemli bir projedir ve ülkemizin temiz enerji ihtiyacını karşılamada kilit bir rol üstlenmektedir. Yenilenebilir enerji yatırımlarımızla hem ülkemizin enerji bağımsızlığına katkı sağlıyor hem de çevresel etkileri en aza indirmeyi önceliklendiriyoruz. Operasyonlarımızda verimlilik, şeffaflık ve sürdürülebilirlik ilkelerini merkeze alarak, her adımda topluma ve doğaya değer katmayı amaçlıyoruz.",
     "second-paragraph": "Toplamda 17 x 2,3 MW ve 4 x 2,35 MW gücündeki modern türbinleri ile donatılan Poyrazgölü Rüzgar Enerji Santrali, yıllık enerji üretim kapasitesi ile yüzbinlerce hanenin enerji ihtiyacını karşılayabilecek düzeydedir. Yenilenebilir enerji kaynaklarından ürettiği elektrikle, karbon emisyonlarının azaltılmasına yardımcı olan santralimiz, sürdürülebilir enerji hedeflerimize ulaşmada önemli bir adımı temsil etmektedir.",
+    "third-paragraph": "Yenilenebilir enerjiye olan tutkumuz, doğal kaynakları koruma sorumluluğumuzdan geliyor. Rüzgarın gücünü doğaya saygıyla harmanlayarak, gelecek nesiller için daha temiz ve sürdürülebilir bir dünya inşa etmeyi hedefliyoruz. Karbon ayak izimizi sürekli düşürmek, biyoçeşitliliği desteklemek ve yerel ekosistemlere zarar vermeden üretim yapmak için inovatif çözümler geliştiriyoruz.",
     "card1-title": "Çevre Dostu Enerji Üretimi",
     "card1-description": "Rüzgar enerjisi, sıfır emisyonlu bir enerji kaynağıdır. Karbon salınımını azaltarak çevre dostu bir enerji üretimi sağlar ve sürdürülebilir bir gelecek için katkıda bulunur.",
     "card2-title": "Ekonomik Avantajlar",
@@ -34,6 +42,7 @@
   },
   "AboutUsPage": {
     "about": "Hakkımızda",
+    "hero-image-alt": "Hakkımızda görseli",
     "card1-title": "Vizyonumuz",
     "card1-description": "Yenilenebilir enerji kaynakları alanında öncü bir güç olarak, sürdürülebilir ve çevre dostu enerji çözümleri sunarak Türkiye'nin en güvenilir enerji üretim şirketi olmak.",
     "card2-title": "Misyonumuz",
@@ -51,7 +60,11 @@
   },
   "Footer": {
     "rights": "© 2024 Ufuk Enerji Elektrik Üretim A.Ş. | Her Hakkı Saklıdır.",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "email": "ufukenerji@guclugrup.com",
+    "phone": "0 (266) 597 10 52",
+    "fax": "0 (266) 597 10 36",
+    "address": "Soğucak Mah. Soğucak Sokak NO:77 Mustafakemalpaşa/BURSA"
   },
   "AlertMessages": {
     "messageSuccess": "Mesaj başarıyla gönderildi.",
@@ -60,5 +73,23 @@
     "surnameRequired": "Lütfen soyadınızı girin.",
     "emailInvalid": "Lütfen geçerli bir email adresi girin.",
     "messageMinLength": "Mesaj en az 10 karakter olmalı."
+  },
+  "Carousel": {
+    "videoNotSupported": "Tarayıcınız video etiketini desteklemiyor.",
+    "fifthImage": "Türbin fotoğrafı 5",
+    "sixthImage": "Türbin fotoğrafı 6",
+    "fourthImage": "Türbin fotoğrafı 4",
+    "seventhImage": "Türbin fotoğrafı 7",
+    "eighthImage": "Türbin fotoğrafı 8",
+    "ninthImage": "Türbin fotoğrafı 9",
+    "tenthImage": "Türbin fotoğrafı 10"
+  },
+  "ContactPage": {
+    "hero-image-alt": "İletişim görseli",
+    "address-line1": "Soğucak Mah. Soğucak Sokak NO:77",
+    "address-line2": "Mustafakemalpaşa/BURSA",
+    "phone-label": "T: +90 (266) 597 10 52",
+    "fax-label": "F: +90 (266) 597 10 36",
+    "email-label": "ufukenerji@guclugrup.com"
   }
 }

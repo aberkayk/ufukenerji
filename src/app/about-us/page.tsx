@@ -7,27 +7,32 @@ import { getTranslations } from "next-intl/server";
 const AboutUsPage = async () => {
   const t = await getTranslations("AboutUsPage");
   return (
-    <div className="w-full min-h-screen flex flex-col items-center overflow-x-hidden">
-      <div className="relative aspect-[3100/1500] w-full max-h-[500px]">
-        <div className="h-full w-full absolute z-10 bg-black opacity-50" />
-        <p className="absolute uppercase top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white z-20 text-[26px] md:text-3xl lg:text-4xl font-semibold text-center">
-          {t("about")}
-        </p>
+    <div className="w-full min-h-screen flex flex-col items-center overflow-x-hidden bg-gradient-to-b from-gray-50 to-white">
+      <div className="relative aspect-[3100/1500] w-full max-h-[300px] overflow-hidden">
+        <div className="h-full w-full absolute z-10 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
+        <div className="absolute inset-0 z-20 flex items-center justify-center">
+          <h1 className="text-white text-[32px] md:text-5xl lg:text-6xl font-bold uppercase drop-shadow-2xl text-center px-4">
+            {t("about")}
+          </h1>
+        </div>
         <Image
           src={Santral}
           fill
-          alt="About Us Image"
-          className="object-cover z-0"
+          alt={t("hero-image-alt")}
+          className="object-cover z-0 scale-105 transition-transform duration-700 hover:scale-100"
+          priority
         />
       </div>
 
-      <div className="px-12 flex flex-col gap-16 py-24 max-w-5xl xl:container ">
-        <MotionDivRight className="flex flex-col gap-8">
-          <p className=" lg:text-lg font-light">{t("first")}</p>
-          <p className=" lg:text-lg font-light">{t("second")}</p>
-        </MotionDivRight>
+      <div className="flex flex-col gap-6 p-8 pt-20 lg:py-28 xl:container">
+        <p className="text-base md:text-lg lg:text-xl leading-relaxed px-4">
+          {t("first")}
+        </p>
+        <p className="text-base md:text-lg lg:text-xl leading-relaxed px-4">
+          {t("second")}
+        </p>
 
-        <div className="grid lg:grid-cols-6 gap-6">
+        <div className="grid lg:grid-cols-6 gap-6 mt-12">
           <InformationCard
             title={t("card1-title")}
             description={t("card1-description")}
@@ -75,17 +80,16 @@ const InformationCard = ({
   return (
     <MotionDivLeft
       className={cn(
-        "flex flex-col gap-3 py-6 px-5 border border-brand-green rounded-lg drop-shadow-sm col-span-6 md:col-span-3 lg:col-span-2",
+        "group flex flex-col gap-4 py-6 px-6 border-2 border-brand-green/20 bg-white rounded-xl shadow-md hover:shadow-xl col-span-6 md:col-span-3 lg:col-span-2 transition-all duration-300 hover:-translate-y-1 hover:border-brand-green/50",
         className
       )}
     >
-      <p className="md:text-lg lg:text-xl font-semibold text-brand-green">
+      <p className="md:text-lg lg:text-xl font-bold text-brand-green group-hover:text-brand-green transition-colors">
         {title}
       </p>
-      <p className="text-sm md:text-base lg:text-lg font-light">
+      <p className="text-sm md:text-base lg:text-lg font-light text-gray-600 leading-relaxed">
         {description}
       </p>
     </MotionDivLeft>
   );
 };
-

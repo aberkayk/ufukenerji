@@ -1,41 +1,44 @@
 import LandingPageCarousel from "@/components/landing-page-carousel";
+import LandingPageProductCards from "@/components/landing-page-product-cards";
 import { MotionDivLeft, MotionDivRight } from "@/components/motion-div";
+import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 import Santral from "../../../public/images/santral.jpg";
 import Turbine from "../../../public/gifs/turbine.gif";
-import Image from "next/image";
-import LandingPageProductCards from "@/components/landing-page-product-cards";
-import { getTranslations } from "next-intl/server";
 
 export default async function Home() {
   const t = await getTranslations("HomePage");
 
   return (
-    <div className="w-full bg-secondary flex flex-col min-h-screen">
-      <div className="relative aspect-[3100/1500] w-full max-h-[500px]">
-        <div className="h-full w-full absolute z-10 bg-black opacity-50" />
-        <p className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white z-20 text-[26px] md:text-3xl lg:text-4xl font-semibold text-center">
-          UFUK ENERJİ ELEKTRİK ÜRETİM A.Ş.
-        </p>
+    <div className="w-full bg-gradient-to-b from-gray-50 to-white flex flex-col min-h-screen">
+      <div className="relative aspect-[3100/1500] w-full max-h-[300px] overflow-hidden">
+        <div className="h-full w-full absolute z-10 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
+        <div className="absolute inset-0 z-20 flex items-center justify-center">
+          <div className="text-center px-4">
+            <h1 className="text-white text-[32px] md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-2xl">
+              {t("hero-title")}
+            </h1>
+            <p className="text-white/90 text-lg md:text-xl lg:text-2xl font-light drop-shadow-lg">
+              {t("hero-subtitle")}
+            </p>
+          </div>
+        </div>
         <Image
           src={Santral}
           fill
-          alt="About Us Image"
-          className="object-cover z-0"
+          alt={t("hero-image-alt")}
+          className="object-cover z-0 scale-105 transition-transform duration-700 hover:scale-100"
+          priority
         />
       </div>
 
-      <div className="xl:container flex flex-col gap-y-20 items-center px-8 py-16 lg:py-20">
-        <MotionDivRight className="w-full flex flex-col lg:flex-row gap-8 justify-center items-center">
-          <div className="relative h-48 lg:h-64 w-full lg:w-1/3">
-            <Image
-              alt="Turbine"
-              className="object-contain"
-              fill
-              src={Turbine}
-            />
-          </div>
-          <p className="text-center text-lg text-black/80 max-w-lg">
+      <div className="xl:container flex flex-col gap-y-24 items-center px-8 py-20 lg:py-28">
+        <MotionDivRight className="w-full flex flex-col gap-6 lg:gap-8 justify-center items-center lg:items-start px-4">
+          <p className="text-center lg:text-left text-lg lg:text-xl leading-relaxed">
             {t("first-paragraph")}
+          </p>
+          <p className="text-center lg:text-left text-lg lg:text-xl leading-relaxed">
+            {t("third-paragraph")}
           </p>
         </MotionDivRight>
 
@@ -43,23 +46,19 @@ export default async function Home() {
           <LandingPageCarousel />
         </MotionDivLeft>
 
-        {/* <MotionDivLeft className="w-full flex justify-center">
-          <p className="text-4xl md:text-5xl px-6 text-center text-brand-green">
-            Sürdürülebilir Enerji için Çalışıyoruz
-          </p>
-        </MotionDivLeft> */}
-
-        <MotionDivRight className="w-full flex flex-col lg:flex-row gap-8 justify-center items-center">
-          <p className="text-center text-lg text-black/80 max-w-lg">
-            {t("second-paragraph")}
-          </p>
-          <div className="relative h-48 lg:h-64 w-full lg:w-1/3">
+        <MotionDivRight className="w-full flex flex-col lg:flex-row-reverse gap-12 justify-center items-center lg:items-center">
+          <div className="relative h-56 lg:h-72 w-full lg:w-2/5 rounded-2xl overflow-hidden">
             <Image
-              alt="Turbine"
-              className="object-contain"
+              alt={t("turbine-alt")}
+              className="object-contain drop-shadow-lg"
               fill
               src={Turbine}
             />
+          </div>
+          <div className="lg:w-3/5 space-y-4">
+            <p className="text-center lg:text-left text-lg lg:text-xl leading-relaxed max-w-2xl px-4">
+              {t("second-paragraph")}
+            </p>
           </div>
         </MotionDivRight>
 
@@ -68,4 +67,3 @@ export default async function Home() {
     </div>
   );
 }
-
