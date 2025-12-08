@@ -1,22 +1,22 @@
 import { getRequestConfig } from "next-intl/server";
-import { routing } from "./routing";
+import { cookies } from "next/headers";
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  // This typically corresponds to the `[locale]` segment
-  let locale = await requestLocale;
+export default getRequestConfig(async () => {
+  // Get locale from cookie, default to 'tr'
+  const cookieStore = await cookies();
+  const locale = cookieStore.get("NEXT_LOCALE")?.value || "tr";
 
   // Ensure that the incoming `locale` is valid
-  if (!locale || !routing.locales.includes(locale as any)) {
-    locale = routing.defaultLocale;
-  }
+  const validLocales = ["en", "tr"];
+  const validLocale = validLocales.includes(locale) ? locale : "tr";
 
   return {
-    locale,
+    locale: validLocale,
     messages: (
-      await (locale === "en"
+      await (validLocale === "en"
         ? // When using Turbopack, this will enable HMR for `en`
           import("../../messages/en.json")
-        : import(`../../messages/${locale}.json`))
+        : import(`../../messages/${validLocale}.json`))
     ).default,
   };
 });

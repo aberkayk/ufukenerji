@@ -1,15 +1,10 @@
-import Santral from "../../../../public/images/santral.jpg";
+import Santral from "../../../public/images/santral.jpg";
 import Image from "next/image";
 import React from "react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import ContactForm from "@/components/contact-form";
 
-interface Props {
-  params: { locale: string };
-}
-
-const ContactPage = async ({ params: { locale } }: Props) => {
-  setRequestLocale(locale);
+const ContactPage = async () => {
   const t = await getTranslations("ContactForm");
 
   return (
@@ -47,3 +42,4 @@ const ContactPage = async ({ params: { locale } }: Props) => {
 };
 
 export default ContactPage;
+

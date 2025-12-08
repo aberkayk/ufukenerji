@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/sheet";
 import { navbarItems } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { Link } from "@/navigation";
+import Link from "next/link";
 import LocaleSwitcher from "./locale-switcher";
 import { useTranslations } from "next-intl";
 import Image from "next/image";

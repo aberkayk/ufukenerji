@@ -1,15 +1,10 @@
 import Image from "next/image";
-import Santral from "../../../../public/images/santral.jpg";
+import Santral from "../../../public/images/santral.jpg";
 import { cn } from "@/lib/utils";
 import { MotionDivLeft, MotionDivRight } from "@/components/motion-div";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
-interface Props {
-  params: { locale: string };
-}
-
-const AboutUsPage = async ({ params: { locale } }: Props) => {
-  setRequestLocale(locale);
+const AboutUsPage = async () => {
   const t = await getTranslations("AboutUsPage");
   return (
     <div className="w-full min-h-screen flex flex-col items-center overflow-x-hidden">
@@ -93,3 +88,4 @@ const InformationCard = ({
     </MotionDivLeft>
   );
 };
+

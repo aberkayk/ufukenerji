@@ -1,17 +1,12 @@
 import LandingPageCarousel from "@/components/landing-page-carousel";
 import { MotionDivLeft, MotionDivRight } from "@/components/motion-div";
-import Santral from "../../../../public/images/santral.jpg";
-import Turbine from "../../../../public/gifs/turbine.gif";
+import Santral from "../../../public/images/santral.jpg";
+import Turbine from "../../../public/gifs/turbine.gif";
 import Image from "next/image";
 import LandingPageProductCards from "@/components/landing-page-product-cards";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
-interface Props {
-  params: { locale: string };
-}
-
-export default async function Home({ params: { locale } }: Props) {
-  setRequestLocale(locale);
+export default async function Home() {
   const t = await getTranslations("HomePage");
 
   return (
@@ -73,3 +68,4 @@ export default async function Home({ params: { locale } }: Props) {
     </div>
   );
 }
+
