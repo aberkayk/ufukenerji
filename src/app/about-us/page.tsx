@@ -71,10 +71,10 @@ const InformationCard = ({
         className
       )}
     >
-      <p className="md:text-lg lg:text-xl font-bold text-brand-ink">
+      <p className="md:text-lg lg:text-xl font-bold text-gray-700">
         {title}
       </p>
-      <p className="text-base text-gray-600 leading-relaxed">
+      <p className="text-base text-gray-700 leading-relaxed">
         {description}
       </p>
     </MotionDivLeft>

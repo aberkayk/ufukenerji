@@ -87,10 +87,10 @@ const ProductVariantCard = ({
       <div className="rounded-2xl bg-brand-green/10 p-4 w-fit">
         {icon}
       </div>
-      <h4 className="text-brand-ink font-bold text-xl">
+      <h4 className="text-gray-700 font-bold text-xl">
         {title}
       </h4>
-      <p className="text-gray-600 leading-relaxed text-sm">
+      <p className="text-gray-700 leading-relaxed text-sm">
         {description}
       </p>
     </div>
