@@ -80,21 +80,19 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Intro: lead sentence, then two staggered text blocks */}
-      <section className="xl:container px-8 py-20 lg:py-28 flex flex-col gap-12 lg:gap-16">
-        <MotionDivRight>
-          <p className="max-w-4xl text-xl md:text-3xl font-bold tracking-tight leading-snug text-brand-ink">
+      {/* Intro: every text block is a card */}
+      <section className="xl:container px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-6">
+        <MotionDivRight className="lg:col-span-12 rounded-3xl bg-brand-ink p-8 lg:p-12 shadow-sm">
+          <p className="max-w-4xl text-xl md:text-3xl font-bold tracking-tight leading-snug text-white">
             {lead}
           </p>
         </MotionDivRight>
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-y-16">
-          <MotionDivRight className="lg:col-span-7 text-lg leading-relaxed text-gray-700">
-            {rest}
-          </MotionDivRight>
-          <MotionDivLeft className="lg:col-start-6 lg:col-span-7 rounded-3xl bg-gray-50 border-l-4 border-brand-green p-8 lg:p-10 text-lg leading-relaxed text-gray-700">
-            {t("third-paragraph")}
-          </MotionDivLeft>
-        </div>
+        <MotionDivRight className="lg:col-span-7 rounded-3xl bg-gray-50 p-8 lg:p-10 text-lg leading-relaxed text-gray-700 shadow-sm ring-1 ring-black/5">
+          {rest}
+        </MotionDivRight>
+        <MotionDivLeft className="lg:col-span-5 rounded-3xl bg-white p-8 lg:p-10 text-lg leading-relaxed text-gray-700 border-t-4 border-brand-green shadow-sm ring-1 ring-black/5">
+          {t("third-paragraph")}
+        </MotionDivLeft>
       </section>
 
       {/* Gallery */}
@@ -111,7 +109,7 @@ export default async function Home() {
       <section className="bg-brand-ink text-white">
         <div className="xl:container px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
           <MotionDivRight>
-            <p className="text-lg lg:text-xl leading-relaxed text-white/80">
+            <p className="rounded-3xl bg-white/5 ring-1 ring-white/10 p-8 lg:p-10 text-lg leading-relaxed text-white/80">
               {t("second-paragraph")}
             </p>
           </MotionDivRight>

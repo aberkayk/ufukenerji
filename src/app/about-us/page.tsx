@@ -10,12 +10,14 @@ const AboutUsPage = async () => {
       <PageHero title={t("about")} alt={t("hero-image-alt")} />
 
       <div className="flex flex-col gap-6 px-8 py-16 lg:py-24 xl:container">
-        <p className="text-lg lg:text-xl leading-relaxed text-gray-700 max-w-4xl">
+        <div className="grid lg:grid-cols-2 gap-6">
+        <p className="text-lg leading-relaxed text-gray-700 rounded-3xl bg-gray-50 ring-1 ring-black/5 shadow-sm p-8 lg:p-10">
           {t("first")}
         </p>
-        <p className="text-lg lg:text-xl leading-relaxed text-gray-700 max-w-4xl">
+        <p className="text-lg leading-relaxed text-gray-700 rounded-3xl bg-gray-50 ring-1 ring-black/5 shadow-sm p-8 lg:p-10">
           {t("second")}
         </p>
+        </div>
 
         <div className="grid lg:grid-cols-6 gap-6 mt-12">
           <InformationCard
