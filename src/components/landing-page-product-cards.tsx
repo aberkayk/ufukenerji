@@ -10,7 +10,7 @@ const LandingPageProductCards = () => {
       title: t("card1-title"),
       icon: (
         <Wind
-          className="text-brand-green group-hover:text-brand-lime transition"
+          className="text-brand-green "
           size={32}
         />
       ),
@@ -20,7 +20,7 @@ const LandingPageProductCards = () => {
       title: t("card2-title"),
       icon: (
         <DollarSign
-          className="text-brand-green group-hover:text-brand-lime transition"
+          className="text-brand-green "
           size={32}
         />
       ),
@@ -30,7 +30,7 @@ const LandingPageProductCards = () => {
       title: t("card3-title"),
       icon: (
         <LampDesk
-          className="text-brand-green group-hover:text-brand-lime transition"
+          className="text-brand-green "
           size={32}
         />
       ),
@@ -40,7 +40,7 @@ const LandingPageProductCards = () => {
       title: t("card4-title"),
       icon: (
         <UtilityPole
-          className="text-brand-green group-hover:text-brand-lime transition"
+          className="text-brand-green "
           size={32}
         />
       ),
@@ -83,14 +83,14 @@ const ProductVariantCard = ({
   icon,
 }: ProductVariantCardProps) => {
   return (
-    <div className="group flex flex-col gap-5 rounded-3xl p-7 w-full bg-gray-50 hover:bg-brand-ink transition-colors duration-300">
-      <div className="rounded-2xl bg-brand-green/10 group-hover:bg-white/10 p-4 w-fit transition-colors">
+    <div className="group flex flex-col gap-5 rounded-3xl p-7 w-full bg-gray-50 ring-1 ring-black/5">
+      <div className="rounded-2xl bg-brand-green/10 p-4 w-fit">
         {icon}
       </div>
-      <h4 className="text-brand-ink group-hover:text-white font-bold text-xl transition-colors">
+      <h4 className="text-brand-ink font-bold text-xl">
         {title}
       </h4>
-      <p className="text-gray-600 group-hover:text-white/70 leading-relaxed text-sm transition-colors">
+      <p className="text-gray-600 leading-relaxed text-sm">
         {description}
       </p>
     </div>

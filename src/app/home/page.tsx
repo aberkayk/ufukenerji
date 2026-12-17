@@ -82,15 +82,15 @@ export default async function Home() {
 
       {/* Intro: every text block is a card */}
       <section className="xl:container px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-6">
-        <MotionDivRight className="lg:col-span-12 rounded-3xl bg-brand-ink p-8 lg:p-12 shadow-sm">
-          <p className="max-w-4xl text-xl md:text-3xl font-bold tracking-tight leading-snug text-white">
+        <MotionDivRight className="lg:col-span-12 rounded-3xl bg-gray-50 ring-1 ring-black/5 p-8 lg:p-12">
+          <p className="max-w-4xl text-xl md:text-3xl font-bold tracking-tight leading-snug text-brand-ink">
             {lead}
           </p>
         </MotionDivRight>
-        <MotionDivRight className="lg:col-span-7 rounded-3xl bg-gray-50 p-8 lg:p-10 text-lg leading-relaxed text-gray-700 shadow-sm ring-1 ring-black/5">
+        <MotionDivRight className="lg:col-span-7 rounded-3xl bg-gray-50 p-8 lg:p-10 text-lg leading-relaxed text-gray-700 ring-1 ring-black/5">
           {rest}
         </MotionDivRight>
-        <MotionDivLeft className="lg:col-span-5 rounded-3xl bg-white p-8 lg:p-10 text-lg leading-relaxed text-gray-700 border-t-4 border-brand-green shadow-sm ring-1 ring-black/5">
+        <MotionDivLeft className="lg:col-span-5 rounded-3xl bg-gray-50 p-8 lg:p-10 text-lg leading-relaxed text-gray-700 ring-1 ring-black/5">
           {t("third-paragraph")}
         </MotionDivLeft>
       </section>
@@ -109,7 +109,7 @@ export default async function Home() {
       <section className="bg-brand-ink text-white">
         <div className="xl:container px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
           <MotionDivRight>
-            <p className="rounded-3xl bg-white/5 ring-1 ring-white/10 p-8 lg:p-10 text-lg leading-relaxed text-white/80">
+            <p className="rounded-3xl bg-gray-50 p-8 lg:p-10 text-lg leading-relaxed text-gray-700">
               {t("second-paragraph")}
             </p>
           </MotionDivRight>

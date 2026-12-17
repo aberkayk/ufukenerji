@@ -11,10 +11,10 @@ const AboutUsPage = async () => {
 
       <div className="flex flex-col gap-6 px-8 py-16 lg:py-24 xl:container">
         <div className="grid lg:grid-cols-2 gap-6">
-        <p className="text-lg leading-relaxed text-gray-700 rounded-3xl bg-gray-50 ring-1 ring-black/5 shadow-sm p-8 lg:p-10">
+        <p className="text-lg leading-relaxed text-gray-700 rounded-3xl bg-gray-50 ring-1 ring-black/5 p-8 lg:p-10">
           {t("first")}
         </p>
-        <p className="text-lg leading-relaxed text-gray-700 rounded-3xl bg-gray-50 ring-1 ring-black/5 shadow-sm p-8 lg:p-10">
+        <p className="text-lg leading-relaxed text-gray-700 rounded-3xl bg-gray-50 ring-1 ring-black/5 p-8 lg:p-10">
           {t("second")}
         </p>
         </div>
@@ -67,14 +67,14 @@ const InformationCard = ({
   return (
     <MotionDivLeft
       className={cn(
-        "group flex flex-col gap-4 p-8 bg-gray-50 rounded-3xl border-t-4 border-brand-green col-span-6 md:col-span-3 lg:col-span-2 hover:bg-brand-ink transition-colors duration-300",
+        "group flex flex-col gap-4 p-8 bg-gray-50 ring-1 ring-black/5 rounded-3xl col-span-6 md:col-span-3 lg:col-span-2",
         className
       )}
     >
-      <p className="md:text-lg lg:text-xl font-bold text-brand-ink group-hover:text-brand-lime transition-colors">
+      <p className="md:text-lg lg:text-xl font-bold text-brand-ink">
         {title}
       </p>
-      <p className="text-base text-gray-600 group-hover:text-white/70 leading-relaxed transition-colors">
+      <p className="text-base text-gray-600 leading-relaxed">
         {description}
       </p>
     </MotionDivLeft>
