@@ -2,26 +2,11 @@ import Link from "next/link";
 
 export default function NotFoundPage() {
   return (
-    <div
-      style={{
-        height: "100vh",
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        gap: 10,
-        fontFamily: "sans-serif",
-        backgroundColor: "black",
-        color: "white",
-      }}
-    >
-      <h1 style={{ fontWeight: 900, fontSize: 40 }}>Sayfa Bulunamadı</h1>
+    <div className="min-h-screen w-full flex flex-col justify-center items-center gap-6 bg-[#06130b] text-white">
+      <p className="text-8xl font-extrabold text-[#7ddc6b]">404</p>
+      <h1 className="text-2xl font-bold">Sayfa Bulunamadı</h1>
       <Link
-        style={{
-          fontSize: 20,
-          textDecoration: "none",
-        }}
+        className="rounded-full bg-[#7ddc6b] text-[#06130b] font-semibold px-7 py-3 hover:bg-white"
         href="/"
       >
         Ana Sayfa
@@ -29,4 +14,3 @@ export default function NotFoundPage() {
     </div>
   );
 }
-

@@ -51,16 +51,16 @@ const LandingPageCarousel = () => {
   ];
 
   return (
-    <Carousel opts={{ loop: true }} className="w-full px-4">
+    <Carousel opts={{ loop: true }} className="w-full">
       <CarouselContent className="flex h-full">
         <CarouselItem className="h-full md:basis-1/2 lg:basis-1/3 xl:basis-1/4 flex justify-center p-1">
-          <div className="relative w-full max-w-64 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-300">
+          <div className="relative w-full max-w-72 rounded-3xl overflow-hidden">
             <video
               muted
               autoPlay
               loop
               playsInline
-              className="rounded-2xl object-cover w-full h-96"
+              className="rounded-3xl object-cover w-full h-96"
               preload="none"
             >
               <source src="/videos/tribun-video.mp4" type="video/mp4" />
@@ -73,10 +73,10 @@ const LandingPageCarousel = () => {
             className="h-full md:basis-1/2 lg:basis-1/3 xl:basis-1/4 flex justify-center p-1"
             key={index}
           >
-            <div className="relative h-96 w-full max-w-64 rounded-lg overflow-hidden shadow-xl ">
+            <div className="relative h-96 w-full max-w-72 rounded-3xl overflow-hidden">
               <Image
-                priority
-                className="rounded-lg object-cover"
+                loading="lazy"
+                className="rounded-3xl object-cover"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 fill
                 src={item.img}
@@ -87,8 +87,8 @@ const LandingPageCarousel = () => {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="-left-4 xl:-left-8 bg-white/90 hover:bg-white shadow-lg border-0" />
-      <CarouselNext className="-right-4 xl:-right-8 bg-white/90 hover:bg-white shadow-lg border-0" />
+      <CarouselPrevious className="left-2 bg-white/90 hover:bg-white shadow-lg border-0" />
+      <CarouselNext className="right-2 bg-white/90 hover:bg-white shadow-lg border-0" />
     </Carousel>
   );
 };

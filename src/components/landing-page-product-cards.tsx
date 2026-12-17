@@ -10,8 +10,8 @@ const LandingPageProductCards = () => {
       title: t("card1-title"),
       icon: (
         <Wind
-          className="text-black/70 group-hover:text-white transition"
-          size={50}
+          className="text-brand-green group-hover:text-brand-lime transition"
+          size={32}
         />
       ),
       description: t("card1-description"),
@@ -20,8 +20,8 @@ const LandingPageProductCards = () => {
       title: t("card2-title"),
       icon: (
         <DollarSign
-          className="text-black/70 group-hover:text-white transition"
-          size={50}
+          className="text-brand-green group-hover:text-brand-lime transition"
+          size={32}
         />
       ),
       description: t("card2-description"),
@@ -30,8 +30,8 @@ const LandingPageProductCards = () => {
       title: t("card3-title"),
       icon: (
         <LampDesk
-          className="text-black/70 group-hover:text-white transition"
-          size={50}
+          className="text-brand-green group-hover:text-brand-lime transition"
+          size={32}
         />
       ),
       description: t("card3-description"),
@@ -40,8 +40,8 @@ const LandingPageProductCards = () => {
       title: t("card4-title"),
       icon: (
         <UtilityPole
-          className="text-black/70 group-hover:text-white transition"
-          size={50}
+          className="text-brand-green group-hover:text-brand-lime transition"
+          size={32}
         />
       ),
       description: t("card4-description"),
@@ -49,12 +49,12 @@ const LandingPageProductCards = () => {
   ];
 
   return (
-    <div className="grid md:grid-cols-2 gap-6 lg:gap-8 w-full max-w-6xl">
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
       {products.map((product, index) => {
         return (
           <MotionDivLeft
             delay={(index + 1) * 0.02}
-            className="col-span-2 sm:col-span-1 w-auto h-auto flex"
+            className="w-full h-auto flex"
             key={index}
           >
             <ProductVariantCard
@@ -83,16 +83,14 @@ const ProductVariantCard = ({
   icon,
 }: ProductVariantCardProps) => {
   return (
-    <div className="group flex flex-col gap-6 items-center border-2 border-gray-200 rounded-2xl p-8 shadow-md hover:shadow-2xl max-w-[400px] w-full transition-all duration-300 hover:-translate-y-2 bg-white hover:border-brand-green/50">
-      {/* Icon */}
-      <div className="rounded-2xl border-2 border-brand-green/20 bg-gradient-to-br from-brand-green/5 to-transparent p-6 hover:bg-gradient-to-br group-hover:from-brand-green group-hover:to-brand-green/80 group-hover:scale-110 transition-all duration-300 w-fit">
+    <div className="group flex flex-col gap-5 rounded-3xl p-7 w-full bg-gray-50 hover:bg-brand-ink transition-colors duration-300">
+      <div className="rounded-2xl bg-brand-green/10 group-hover:bg-white/10 p-4 w-fit transition-colors">
         {icon}
       </div>
-      {/* Title */}
-      <h4 className="text-brand-green font-bold text-xl lg:text-2xl text-center group-hover:text-brand-green transition-colors">
+      <h4 className="text-brand-ink group-hover:text-white font-bold text-xl transition-colors">
         {title}
       </h4>
-      <p className="text-gray-600 text-center leading-relaxed px-2 group-hover:text-gray-700 transition-colors">
+      <p className="text-gray-600 group-hover:text-white/70 leading-relaxed text-sm transition-colors">
         {description}
       </p>
     </div>

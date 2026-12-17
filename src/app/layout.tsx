@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
 import MobileNavbar from "@/components/mobile-navbar";
@@ -7,9 +7,8 @@ import Footer from "@/components/footer";
 import { getMessages, getLocale } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 
-const font = Roboto({
-  weight: ["100", "300", "400", "500", "700", "900"],
-  subsets: ["latin"],
+const font = Manrope({
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
@@ -52,7 +51,7 @@ export default async function RootLayout({
         <NextIntlClientProvider messages={messages}>
           <MobileNavbar />
           <Navbar />
-          <main className="bg-secondary">{children}</main>
+          <main className="bg-white">{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>

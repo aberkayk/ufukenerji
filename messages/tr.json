@@ -38,7 +38,16 @@
     "card3-title": "Yüksek Verimlilik",
     "card3-description": "Modern rüzgar türbinleri, yüksek verimlilikle çalışarak düşük rüzgar hızlarında bile enerji üretebilir. Böylece enerji üretim potansiyelini maksimize eder.",
     "card4-title": "Yenilenebilir Kaynak Kullanımı",
-    "card4-description": "Rüzgar, sınırsız ve yenilenebilir bir enerji kaynağıdır. Doğal kaynakları koruyarak sürdürülebilir enerji üretimine katkıda bulunur."
+    "card4-description": "Rüzgar, sınırsız ve yenilenebilir bir enerji kaynağıdır. Doğal kaynakları koruyarak sürdürülebilir enerji üretimine katkıda bulunur.",
+    "eyebrow": "Poyrazgölü Rüzgar Enerji Santrali",
+    "stat1-value": "48,5 MWe",
+    "stat1-label": "Kurulu güç",
+    "stat2-value": "21",
+    "stat2-label": "Rüzgar türbini",
+    "stat3-value": "2015",
+    "stat3-label": "Devreye alınış",
+    "cta-title": "Temiz enerjinin geleceğini birlikte kuralım",
+    "gallery-title": "Santralden kareler"
   },
   "AboutUsPage": {
     "about": "Hakkımızda",

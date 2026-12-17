@@ -38,7 +38,16 @@
     "card3-title": "High Efficiency",
     "card3-description": "Modern wind turbines operate with high efficiency, generating energy even at low wind speeds, thereby maximizing energy production potential.",
     "card4-title": "Renewable Resource Utilization",
-    "card4-description": "Wind is an unlimited and renewable energy source. It contributes to sustainable energy production by preserving natural resources."
+    "card4-description": "Wind is an unlimited and renewable energy source. It contributes to sustainable energy production by preserving natural resources.",
+    "eyebrow": "Poyrazgölü Wind Power Plant",
+    "stat1-value": "48.5 MWe",
+    "stat1-label": "Installed capacity",
+    "stat2-value": "21",
+    "stat2-label": "Wind turbines",
+    "stat3-value": "2015",
+    "stat3-label": "Commissioned",
+    "cta-title": "Let's build the future of clean energy together",
+    "gallery-title": "Moments from the plant"
   },
   "AboutUsPage": {
     "about": "About Us",
