@@ -62,10 +62,10 @@ export default function ContactForm() {
   return (
     <Form {...form}>
       <form
-        className="flex justify-center items-center w-full shadow-xl rounded-xl"
+        className="flex justify-center items-center w-full rounded-3xl border border-gray-200 bg-white shadow-sm"
         onSubmit={form.handleSubmit(onSubmit)}
       >
-        <div className="flex flex-col gap-4 md:grid rounded-lg max-w-3xl w-full mx-auto px-12 my-12">
+        <div className="flex flex-col gap-4 md:grid rounded-lg max-w-3xl w-full mx-auto px-6 md:px-12 my-8 md:my-12">
           <div className="flex flex-col gap-y-1 col-span-1">
             <Label className="font-semibold text-base">{t("name")}</Label>
             <FormField

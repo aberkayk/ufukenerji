@@ -44,7 +44,7 @@ export default function LocaleSwitcher() {
         <Button
           size="sm"
           variant="outline"
-          className="border-brand-green bg-brand-green text-white"
+          className="rounded-full border-brand-green bg-transparent text-brand-green hover:bg-brand-green hover:text-white"
         >
           <span className="uppercase text-xs">{locale}</span>
           <span className="sr-only">{t("changeLanguage")}</span>

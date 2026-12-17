@@ -29,6 +29,7 @@ const MobileNavbar = () => {
       }
     };
     window.addEventListener("scroll", listenScrollEvent);
+    return () => window.removeEventListener("scroll", listenScrollEvent);
   }, []);
 
   const t = useTranslations("Navbar");
@@ -38,28 +39,24 @@ const MobileNavbar = () => {
     <div
       className={cn(
         "sticky top-0 z-50 flex md:hidden h-[80px] min-h-[80px] text-sm px-8 transition-all duration-300",
-        scrolling
-          ? "bg-white/90 backdrop-blur-md shadow-lg border-b border-black/5"
-          : "bg-white/95 backdrop-blur-sm shadow-sm"
+        "bg-white/90 backdrop-blur-md border-b",
+        scrolling ? "border-black/10 shadow-sm" : "border-transparent"
       )}
     >
       <div className="h-full w-full flex gap-3 justify-between items-center xl:container">
         <div className="flex items-center justify-between w-full">
           <Link href="/home">
-            <div className="relative w-48">
-              <Image src={Logo} alt={"Logo"} />
+            <div className="relative w-40">
+              <Image src={Logo} alt={"Logo"} priority />
             </div>
           </Link>
           <div className="flex gap-2">
             <LocaleSwitcher />
             <Sheet>
               <SheetTrigger asChild>
-                <div className="border rounded-md flex justify-center items-center py-[1.5px] px-1">
-                  <MenuIcon
-                    size={30}
-                    className="cursor-pointer hover:rotate-180 transition duration-100"
-                  />
-                </div>
+                <button type="button" aria-label="Menu" className="border rounded-full flex justify-center items-center h-9 w-9">
+                  <MenuIcon size={20} />
+                </button>
               </SheetTrigger>
               <SheetContent
                 side="right"

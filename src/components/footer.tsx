@@ -13,7 +13,7 @@ const Footer = () => {
   const y = useTranslations("Footer");
 
   return (
-    <div className="w-full bg-brand-green">
+    <footer className="w-full bg-brand-ink">
       <div className="w-full xl:container flex gap-8 flex-col py-12 px-8">
         {/* Top Info */}
         {/* <div className="w-full flex gap-10 flex-col justify-center items-center text-center lg:hidden">
@@ -27,22 +27,22 @@ const Footer = () => {
         {/* Bottom Contact and Links */}
         <div className="w-full flex justify-between text-white">
           {/* Contact */}
-          <div className="flex flex-col gap-4 w-full md:w-1/2 lg:w-1/3 lg:max-w-56 text-sm lg:text-base">
-            <h5 className="text-lg md:text-xl lg:text-2xl">{y("contact")}</h5>
+          <div className="flex flex-col gap-4 w-full md:w-1/2 lg:w-1/3 lg:max-w-72 text-sm lg:text-base">
+            <h5 className="text-brand-lime text-sm uppercase tracking-widest font-semibold">{y("contact")}</h5>
             <p className="flex gap-4 font-light text-white/70">
-              <Mail className="shrink-0" />
+              <Mail className="shrink-0 text-brand-lime" size={20} />
               {y("email")}
             </p>
             <p className="flex gap-4 font-light text-white/70">
-              <Phone className="shrink-0" />
+              <Phone className="shrink-0 text-brand-lime" size={20} />
               {y("phone")}
             </p>
             <p className="flex gap-4 font-light text-white/70">
-              <Printer className="shrink-0" />
+              <Printer className="shrink-0 text-brand-lime" size={20} />
               {y("fax")}
             </p>
             <p className="flex gap-4 font-light text-white/70">
-              <MapPin className="shrink-0" />
+              <MapPin className="shrink-0 text-brand-lime" size={20} />
               {y("address")}
             </p>
           </div>
@@ -52,12 +52,12 @@ const Footer = () => {
               UFUK ENERJİ ELEKTRİK ÜRETİM A.Ş.
             </h1>
           </div> */}
-          <div className="hidden lg:flex relative max-w-96 self-center">
+          <div className="hidden lg:flex relative max-w-64 self-center">
             <Image src={LogoWhite} alt={"Logo"} />
           </div>
           {/* Links */}
           <div className="hidden md:flex flex-col items-end gap-4 md:w-1/2 lg:w-1/3 lg:max-w-56">
-            <h5 className="text-2xl h-8"> </h5>
+            <h5 className="text-sm h-5"> </h5>
 
             {navbarItems.map((item, index) => (
               <Link
@@ -71,13 +71,13 @@ const Footer = () => {
           </div>
         </div>
 
-        <Separator className=" bg-text-secondary" />
+        <Separator className="bg-white/15" />
 
         <div className="w-full flex flex-col xl:flex-row gap-2 xl:gap-10 justify-between text-xs md:text-sm lg:text-base">
           <p className="text-text-secondary">{y("rights")}</p>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };
 

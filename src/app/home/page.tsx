@@ -1,69 +1,149 @@
-import LandingPageCarousel from "@/components/landing-page-carousel";
+import LandingPageGallery from "@/components/landing-page-gallery";
 import LandingPageProductCards from "@/components/landing-page-product-cards";
 import { MotionDivLeft, MotionDivRight } from "@/components/motion-div";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Santral from "../../../public/images/santral.jpg";
 import Turbine from "../../../public/gifs/turbine.gif";
 
 export default async function Home() {
   const t = await getTranslations("HomePage");
+  const n = await getTranslations("Navbar");
+  // First sentence is shown as a large lead, the rest as body text.
+  const [lead, ...restParts] = t("first-paragraph").split(/(?<=\.)\s+/);
+  const rest = restParts.join(" ");
+  const stats = [1, 2, 3].map((i) => ({
+    value: t(`stat${i}-value`),
+    label: t(`stat${i}-label`),
+  }));
 
   return (
-    <div className="w-full bg-gradient-to-b from-gray-50 to-white flex flex-col min-h-screen">
-      <div className="relative aspect-[3100/1500] w-full max-h-[300px] overflow-hidden">
-        <div className="h-full w-full absolute z-10 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
-        <div className="absolute inset-0 z-20 flex items-center justify-center">
-          <div className="text-center px-4">
-            <h1 className="text-white text-[32px] md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-2xl">
-              {t("hero-title")}
-            </h1>
-            <p className="text-white/90 text-lg md:text-xl lg:text-2xl font-light drop-shadow-lg">
-              {t("hero-subtitle")}
-            </p>
-          </div>
-        </div>
+    <div className="w-full flex flex-col">
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden bg-brand-ink min-h-[calc(100svh-80px)] flex flex-col">
         <Image
           src={Santral}
           fill
           alt={t("hero-image-alt")}
-          className="object-cover z-0 scale-105 transition-transform duration-700 hover:scale-100"
           priority
+          sizes="100vw"
+          className="object-cover -z-20 opacity-70"
         />
-      </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-ink/70 via-brand-ink/50 to-brand-ink" />
+        <div className="absolute -z-10 -right-40 top-1/4 h-[32rem] w-[32rem] rounded-full bg-brand-green/40 blur-3xl" />
 
-      <div className="xl:container flex flex-col gap-y-24 items-center px-8 py-20 lg:py-28">
-        <MotionDivRight className="w-full flex flex-col gap-6 lg:gap-8 justify-center items-center lg:items-start px-4">
-          <p className="text-center lg:text-left text-lg lg:text-xl leading-relaxed">
-            {t("first-paragraph")}
+        <div className="xl:container flex-1 flex flex-col justify-center px-8 py-20">
+          <p className="text-brand-lime font-semibold tracking-[0.2em] uppercase text-xs md:text-sm mb-6">
+            {t("eyebrow")}
           </p>
-          <p className="text-center lg:text-left text-lg lg:text-xl leading-relaxed">
-            {t("third-paragraph")}
+          <h1 className="text-white text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.95]">
+            {t("hero-title")}
+          </h1>
+          <p className="text-white/80 text-lg md:text-2xl font-light mt-4 tracking-wide">
+            {t("hero-subtitle")}
+          </p>
+          <div className="flex flex-wrap gap-4 mt-10">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-lime text-brand-ink font-semibold px-7 py-3 hover:bg-white"
+            >
+              {n("contact")} <ArrowRight size={18} />
+            </Link>
+            <Link
+              href="/about-us"
+              className="inline-flex items-center rounded-full border border-white/40 text-white font-semibold px-7 py-3 hover:bg-white/10"
+            >
+              {n("about")}
+            </Link>
+          </div>
+        </div>
+
+        {/* Stats */}
+        <div className="border-t border-white/15 bg-brand-ink/60 backdrop-blur">
+          <dl className="xl:container grid grid-cols-3 px-8 divide-x divide-white/15">
+            {stats.map((s) => (
+              <div
+                key={s.label}
+                className="flex flex-col-reverse py-6 md:py-8 px-3 md:px-8 first:pl-0"
+              >
+                <dt className="text-[11px] sm:text-sm text-white/60 mt-1 uppercase tracking-wider">
+                  {s.label}
+                </dt>
+                <dd className="text-xl sm:text-4xl md:text-5xl font-extrabold text-white whitespace-nowrap">
+                  {s.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Intro: every text block is a card */}
+      <section className="xl:container px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-6">
+        <MotionDivRight className="lg:col-span-12 rounded-3xl bg-gray-50 ring-1 ring-black/5 p-8 lg:p-12">
+          <p className="text-xl md:text-3xl font-normal leading-snug text-gray-700">
+            {lead}
           </p>
         </MotionDivRight>
-
-        <MotionDivLeft className="w-full flex justify-center">
-          <LandingPageCarousel />
+        <MotionDivRight className="lg:col-span-7 rounded-3xl bg-gray-50 p-8 lg:p-10 text-lg leading-relaxed text-gray-700 ring-1 ring-black/5">
+          {rest}
+        </MotionDivRight>
+        <MotionDivLeft className="lg:col-span-5 rounded-3xl bg-gray-50 p-8 lg:p-10 text-lg leading-relaxed text-gray-700 ring-1 ring-black/5">
+          {t("third-paragraph")}
         </MotionDivLeft>
+      </section>
 
-        <MotionDivRight className="w-full flex flex-col lg:flex-row-reverse gap-12 justify-center items-center lg:items-center">
-          <div className="relative h-56 lg:h-72 w-full lg:w-2/5 rounded-2xl overflow-hidden">
+      {/* Gallery */}
+      <section className="bg-gray-50 py-20 lg:py-24 overflow-hidden">
+        <div className="xl:container px-8">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-brand-ink mb-10">
+            {t("gallery-title")}
+          </h2>
+          <LandingPageGallery />
+        </div>
+      </section>
+
+      {/* Turbines */}
+      <section className="bg-brand-ink text-white">
+        <div className="xl:container px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+          <MotionDivRight>
+            <p className="rounded-3xl bg-gray-50 p-8 lg:p-10 text-lg leading-relaxed text-gray-700">
+              {t("second-paragraph")}
+            </p>
+          </MotionDivRight>
+          <div className="relative h-64 lg:h-96 w-full rounded-3xl overflow-hidden bg-white/5 ring-1 ring-white/10">
             <Image
               alt={t("turbine-alt")}
-              className="object-contain drop-shadow-lg"
+              className="object-contain"
               fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
               src={Turbine}
             />
           </div>
-          <div className="lg:w-3/5 space-y-4">
-            <p className="text-center lg:text-left text-lg lg:text-xl leading-relaxed max-w-2xl px-4">
-              {t("second-paragraph")}
-            </p>
-          </div>
-        </MotionDivRight>
+        </div>
+      </section>
 
+      {/* Features */}
+      <section className="xl:container px-8 py-20 lg:py-28">
         <LandingPageProductCards />
-      </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-brand-green">
+        <div className="xl:container px-8 py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <h2 className="text-white text-3xl md:text-4xl font-extrabold tracking-tight max-w-2xl">
+            {t("cta-title")}
+          </h2>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-white text-brand-green font-semibold px-7 py-3 hover:bg-brand-lime hover:text-brand-ink shrink-0"
+          >
+            {n("contact")} <ArrowRight size={18} />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

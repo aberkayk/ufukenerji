@@ -20,6 +20,8 @@ const config = {
     extend: {
       colors: {
         brand: {
+          ink: "#06130b",
+          lime: "#7ddc6b",
           green: "var(--brand-green)",
           text: "var(--brand-text)",
         },
