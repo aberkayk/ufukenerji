@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { Play } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import useEmblaCarousel from "embla-carousel-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import Img4 from "../../public/images/tribun4.jpg";
@@ -23,73 +24,100 @@ const photos = [
   { label: "tenthImage", img: Img10 },
 ];
 
-// One large viewer + thumbnail strip. Index -1 is the portrait video (shown at its native ratio).
+// Centered, looping carousel. Slides keep each photo's (and the video's) native ratio; the active one is full size, the rest dimmed.
 export default function LandingPageGallery() {
   const t = useTranslations("Carousel");
+  const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "center" });
   const [active, setActive] = useState(0);
-  const photo = active >= 0 ? photos[active] : null;
+  const count = photos.length + 1;
+
+  useEffect(() => {
+    if (!embla) return;
+    const onSelect = () => setActive(embla.selectedScrollSnap());
+    onSelect();
+    embla.on("select", onSelect);
+    return () => {
+      embla.off("select", onSelect);
+    };
+  }, [embla]);
+
+  const prev = useCallback(() => embla?.scrollPrev(), [embla]);
+  const next = useCallback(() => embla?.scrollNext(), [embla]);
+
+  const slide = (i: number) =>
+    cn(
+      "relative flex-none h-full rounded-3xl overflow-hidden bg-brand-ink transition-all duration-500",
+      i === active ? "opacity-100 scale-100" : "opacity-50 scale-[0.92]"
+    );
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="relative w-full aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9] min-h-[420px] lg:min-h-[560px] rounded-3xl overflow-hidden bg-brand-ink">
-        {photo ? (
-          <Image
-            key={photo.label}
-            src={photo.img}
-            alt={t(photo.label)}
-            fill
-            sizes="100vw"
-            className="object-contain"
-          />
-        ) : (
-          <video
-            key="video"
-            muted
-            autoPlay
-            loop
-            playsInline
-            className="absolute inset-0 h-full w-full object-contain"
-          >
-            <source src="/videos/tribun-video.mp4" type="video/mp4" />
-            {t("videoNotSupported")}
-          </video>
-        )}
+    <div className="flex flex-col gap-6" role="region" aria-roledescription="carousel">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex gap-4 md:gap-6 h-[400px] md:h-[560px]">
+          <div className={slide(0)} style={{ aspectRatio: "480 / 848" }}>
+            <video
+              muted
+              autoPlay
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
+            >
+              <source src="/videos/tribun-video.mp4" type="video/mp4" />
+              {t("videoNotSupported")}
+            </video>
+          </div>
+          {photos.map((p, i) => (
+            <div
+              key={p.label}
+              className={slide(i + 1)}
+              style={{ aspectRatio: `${p.img.width} / ${p.img.height}` }}
+            >
+              <Image
+                src={p.img}
+                alt={t(p.label)}
+                fill
+                sizes="(max-width: 768px) 80vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="grid grid-cols-4 sm:grid-cols-8 gap-3">
-        <button
-          type="button"
-          onClick={() => setActive(-1)}
-          aria-pressed={active === -1}
-          aria-label="Video"
-          className={cn(
-            "relative aspect-square rounded-2xl bg-brand-ink flex items-center justify-center text-white ring-2 ring-offset-2 ring-transparent",
-            active === -1 && "ring-brand-green"
-          )}
-        >
-          <Play size={24} fill="currentColor" />
-        </button>
-        {photos.map((p, i) => (
-          <button
-            key={p.label}
-            type="button"
-            onClick={() => setActive(i)}
-            aria-pressed={active === i}
-            aria-label={t(p.label)}
-            className={cn(
-              "relative aspect-square rounded-2xl overflow-hidden ring-2 ring-offset-2 ring-transparent",
-              active === i ? "ring-brand-green" : "opacity-70 hover:opacity-100"
-            )}
-          >
-            <Image
-              src={p.img}
-              alt=""
-              fill
-              sizes="12vw"
-              className="object-cover"
+      <div className="flex items-center justify-between">
+        <div className="flex gap-2">
+          {Array.from({ length: count }).map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => embla?.scrollTo(i)}
+              aria-label={`${i + 1} / ${count}`}
+              aria-current={i === active}
+              className={cn(
+                "h-2 rounded-full transition-all",
+                i === active ? "w-8 bg-brand-green" : "w-2 bg-gray-300"
+              )}
             />
+          ))}
+        </div>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous"
+            className="h-12 w-12 rounded-full border border-gray-300 flex items-center justify-center text-gray-700 hover:bg-brand-green hover:text-white hover:border-brand-green"
+          >
+            <ChevronLeft size={22} />
           </button>
-        ))}
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next"
+            className="h-12 w-12 rounded-full border border-gray-300 flex items-center justify-center text-gray-700 hover:bg-brand-green hover:text-white hover:border-brand-green"
+          >
+            <ChevronRight size={22} />
+          </button>
+        </div>
       </div>
     </div>
   );
