@@ -1,4 +1,4 @@
-import LandingPageCarousel from "@/components/landing-page-carousel";
+import LandingPageGallery from "@/components/landing-page-gallery";
 import LandingPageProductCards from "@/components/landing-page-product-cards";
 import { MotionDivLeft, MotionDivRight } from "@/components/motion-div";
 import { getTranslations } from "next-intl/server";
@@ -93,7 +93,7 @@ export default async function Home() {
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-brand-ink mb-10">
             {t("gallery-title")}
           </h2>
-          <LandingPageCarousel />
+          <LandingPageGallery />
         </div>
       </section>
 
