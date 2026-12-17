@@ -24,7 +24,7 @@ const photos = [
   { label: "tenthImage", img: Img10 },
 ];
 
-// Centered, looping carousel. Slides keep each photo's (and the video's) native ratio; the active one is full size, the rest dimmed.
+// Centered, looping carousel; slides keep native ratios. Spacing is margin (not flex gap) so the loop seam has the same gap.
 export default function LandingPageGallery() {
   const t = useTranslations("Carousel");
   const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "center" });
@@ -46,14 +46,14 @@ export default function LandingPageGallery() {
 
   const slide = (i: number) =>
     cn(
-      "relative flex-none h-full rounded-3xl overflow-hidden bg-brand-ink transition-all duration-500",
-      i === active ? "opacity-100 scale-100" : "opacity-50 scale-[0.92]"
+      "relative flex-none h-full mr-4 md:mr-6 rounded-3xl overflow-hidden bg-brand-ink transition-all duration-500",
+      i === active ? "opacity-100" : "opacity-50"
     );
 
   return (
     <div className="flex flex-col gap-6" role="region" aria-roledescription="carousel">
       <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex gap-4 md:gap-6 h-[400px] md:h-[560px]">
+        <div className="flex h-[400px] md:h-[560px]">
           <div className={slide(0)} style={{ aspectRatio: "480 / 848" }}>
             <video
               muted
