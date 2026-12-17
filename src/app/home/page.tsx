@@ -11,6 +11,9 @@ import Turbine from "../../../public/gifs/turbine.gif";
 export default async function Home() {
   const t = await getTranslations("HomePage");
   const n = await getTranslations("Navbar");
+  // First sentence is shown as a large lead, the rest as body text.
+  const [lead, ...restParts] = t("first-paragraph").split(/(?<=\.)\s+/);
+  const rest = restParts.join(" ");
   const stats = [1, 2, 3].map((i) => ({
     value: t(`stat${i}-value`),
     label: t(`stat${i}-label`),
@@ -77,14 +80,21 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Intro */}
-      <section className="xl:container px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-10 lg:gap-20">
-        <MotionDivRight className="text-lg lg:text-xl leading-relaxed text-gray-700">
-          {t("first-paragraph")}
+      {/* Intro: lead sentence, then two staggered text blocks */}
+      <section className="xl:container px-8 py-20 lg:py-28 flex flex-col gap-12 lg:gap-16">
+        <MotionDivRight>
+          <p className="max-w-4xl text-xl md:text-3xl font-bold tracking-tight leading-snug text-brand-ink">
+            {lead}
+          </p>
         </MotionDivRight>
-        <MotionDivLeft className="text-lg lg:text-xl leading-relaxed text-gray-700">
-          {t("third-paragraph")}
-        </MotionDivLeft>
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-y-16">
+          <MotionDivRight className="lg:col-span-7 text-lg leading-relaxed text-gray-700">
+            {rest}
+          </MotionDivRight>
+          <MotionDivLeft className="lg:col-start-6 lg:col-span-7 rounded-3xl bg-gray-50 border-l-4 border-brand-green p-8 lg:p-10 text-lg leading-relaxed text-gray-700">
+            {t("third-paragraph")}
+          </MotionDivLeft>
+        </div>
       </section>
 
       {/* Gallery */}
