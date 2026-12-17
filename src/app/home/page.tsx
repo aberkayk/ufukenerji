@@ -83,7 +83,7 @@ export default async function Home() {
       {/* Intro: every text block is a card */}
       <section className="xl:container px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-6">
         <MotionDivRight className="lg:col-span-12 rounded-3xl bg-gray-50 ring-1 ring-black/5 p-8 lg:p-12">
-          <p className="max-w-4xl text-xl md:text-3xl font-bold tracking-tight leading-snug text-gray-700">
+          <p className="text-xl md:text-3xl font-bold tracking-tight leading-snug text-gray-700">
             {lead}
           </p>
         </MotionDivRight>
